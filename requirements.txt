@@ -7,3 +7,4 @@ matplotlib>=3.7
 pytest>=7.4
 # Optional: live packet capture (needs root/admin + Npcap on Windows)
 scapy>=2.5
+plotly
