@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.venv/
+.ipynb_checkpoints/
+data/raw/*
+data/processed/*
+models/*
+!**/.gitkeep
+reports/figures/*
+reports/*.json
+.DS_Store

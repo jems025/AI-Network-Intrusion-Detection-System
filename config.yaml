@@ -1,0 +1,30 @@
+# Central configuration for the AI Network Intrusion Detection System
+data:
+  raw_path: data/raw/traffic.csv
+  label_column: label
+  normal_label: normal        # every other label is treated as an attack
+  test_size: 0.2
+  random_state: 42
+
+model:
+  type: random_forest         # random_forest | mlp | logistic_regression
+  path: models/nids_model.joblib
+  random_forest:
+    n_estimators: 200
+    max_depth: null
+    class_weight: balanced
+  mlp:
+    hidden_layer_sizes: [64, 32]
+    max_iter: 200
+  logistic_regression:
+    max_iter: 1000
+    class_weight: balanced
+
+reports:
+  metrics_path: reports/metrics.json
+  confusion_matrix_path: reports/figures/confusion_matrix.png
+
+realtime:
+  interface: null             # e.g. "eth0"; null = default interface
+  window_seconds: 5
+  alert_threshold: 0.7        # attack probability needed to raise an alert
