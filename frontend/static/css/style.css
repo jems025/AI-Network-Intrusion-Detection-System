@@ -1,0 +1,7 @@
+.login-bg { background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); }
+.login-card { width: 100%; max-width: 400px; border-radius: 1rem; }
+.kpi { transition: transform .15s; }
+.kpi:hover { transform: translateY(-2px); }
+#monitorBadge { padding: .5rem .9rem; }
+.sev-High { background: #dc3545; } .sev-Medium { background: #fd7e14; } .sev-Low { background: #0dcaf0; color: #000; }
+.ack-row { opacity: .55; }

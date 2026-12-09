@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block title %}Attack History{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h3 class="mb-0">Attack History</h3>
+  <div>
+    <a class="btn btn-outline-secondary btn-sm" href="{{ url_for('report_csv') }}">⬇ Export CSV</a>
+    <a class="btn btn-outline-primary btn-sm" href="{{ url_for('report') }}" target="_blank">Printable report</a>
+  </div>
+</div>
+<form id="filters" class="row g-2 mb-3">
+  <div class="col-md-5"><input id="q" class="form-control" placeholder="Search IP address or attack type"></div>
+  <div class="col-md-3">
+    <select id="severity" class="form-select">
+      <option value="">All severities</option><option>High</option><option>Medium</option><option>Low</option>
+    </select>
+  </div>
+  <div class="col-md-2"><button class="btn btn-primary w-100" type="submit">Filter</button></div>
+</form>
+<div class="card">
+  <div class="table-responsive">
+    <table class="table table-hover align-middle mb-0">
+      <thead><tr><th>#</th><th>Time (UTC)</th><th>Source</th><th>Destination</th><th>Proto</th><th>Type</th><th>Severity</th><th>Confidence</th></tr></thead>
+      <tbody id="rows"></tbody>
+    </table>
+  </div>
+  <div class="card-footer d-flex justify-content-between align-items-center">
+    <span id="summary" class="text-muted small"></span>
+    <div class="btn-group">
+      <button id="prev" class="btn btn-outline-secondary btn-sm">‹ Prev</button>
+      <button id="next" class="btn btn-outline-secondary btn-sm">Next ›</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+{% block scripts %}<script src="{{ url_for('static', filename='js/history.js') }}"></script>{% endblock %}
